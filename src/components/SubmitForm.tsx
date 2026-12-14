@@ -11,7 +11,6 @@ const NAME_KEY = "nuvo-quotes-my-name";
 export function SubmitForm({ onSubmitted }: { onSubmitted: () => void }) {
   const [body, setBody] = useState("");
   const [speaker, setSpeaker] = useState<SpeakerChoice>({ id: null, name: "" });
-  const [context, setContext] = useState("");
   const [me, setMe] = useState("");
   const [similar, setSimilar] = useState<SimilarQuote[]>([]);
   const [status, setStatus] = useState<"idle" | "busy" | "done" | "repeat">("idle");
@@ -46,7 +45,6 @@ export function SubmitForm({ onSubmitted }: { onSubmitted: () => void }) {
 
   function reset(next: "done" | "repeat") {
     setBody("");
-    setContext("");
     setSpeaker({ id: null, name: "" });
     setSimilar([]);
     setStatus(next);
@@ -64,7 +62,6 @@ export function SubmitForm({ onSubmitted }: { onSubmitted: () => void }) {
       p_body: body,
       p_speaker_name: speaker.name,
       p_speaker_id: speaker.id,
-      p_context: context || null,
       p_submitted_by: me || null,
     });
     if (error) {
@@ -128,16 +125,6 @@ export function SubmitForm({ onSubmitted }: { onSubmitted: () => void }) {
           <span>Uitgesproken door</span>
           <SpeakerInput value={speaker} onChange={setSpeaker} />
         </div>
-        <label className="field">
-          <span>Context (optioneel)</span>
-          <input
-            className="input"
-            maxLength={200}
-            placeholder="bijv. na de 3e ronde bier"
-            value={context}
-            onChange={(e) => setContext(e.target.value)}
-          />
-        </label>
         <label className="field">
           <span>Jouw naam (optioneel)</span>
           <input className="input" maxLength={60} placeholder="De verklikker" value={me} onChange={(e) => setMe(e.target.value)} />

@@ -1,7 +1,6 @@
 export type Quote = {
   id: string;
   body: string;
-  context: string | null;
   submitted_by: string | null;
   created_at: string;
   speaker_id: string;

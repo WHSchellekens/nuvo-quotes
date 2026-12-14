@@ -8,7 +8,7 @@ stats laten zien wie de grootste kletskous is.
 
 ## Features
 
-- **Quotes insturen** met spreker, optionele context en je eigen naam.
+- **Quotes insturen** met spreker en je eigen naam. Bewust zonder context: zonder context zijn ze juist het grappigst.
 - **Upvoten**: iedereen één upvote per quote (anoniem, per browser). Nog een keer klikken = upvote intrekken.
 - **Top 5 per maand** (`/top`): quotes die in die maand zijn ingestuurd, op aantal upvotes. Lopende maand = live tussenstand, eerdere maanden = eindstand.
 - **Sprekers zijn echte personen**: "Jan de Vries", "jan de vriés" en bijnaam "Jantje" tellen allemaal voor dezelfde persoon.

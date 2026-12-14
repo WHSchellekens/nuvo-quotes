@@ -62,7 +62,6 @@ export function QuoteCard({ quote, voted, onToggleVote, rank, big }: Props) {
       {rank !== undefined && <div className={`rank rank-${rank}`}>#{rank}</div>}
       <div className="bubble" style={{ ["--accent" as string]: color }}>
         <p className="bubble-text">“{quote.body}”</p>
-        {quote.context && <p className="bubble-context">— {quote.context}</p>}
       </div>
       <div className="quote-footer">
         <Link href={`/persoon/${quote.speaker_id}`} className="speaker">

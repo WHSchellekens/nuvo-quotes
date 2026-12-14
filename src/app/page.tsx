@@ -42,7 +42,7 @@ export default function Home() {
     const q = search.trim().toLowerCase();
     if (!quotes || !q) return quotes;
     return quotes.filter(
-      (x) => x.body.toLowerCase().includes(q) || x.speaker_name.toLowerCase().includes(q) || x.context?.toLowerCase().includes(q),
+      (x) => x.body.toLowerCase().includes(q) || x.speaker_name.toLowerCase().includes(q),
     );
   }, [quotes, search]);
 

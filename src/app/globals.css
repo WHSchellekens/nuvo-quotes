@@ -556,12 +556,6 @@ textarea.input {
   font-size: clamp(24px, 4vw, 34px);
 }
 
-.bubble-context {
-  margin: 8px 0 0;
-  font-style: italic;
-  color: #555;
-}
-
 .quote-footer {
   display: flex;
   align-items: flex-end;
