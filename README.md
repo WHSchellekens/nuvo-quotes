@@ -17,19 +17,43 @@ stats laten zien wie de grootste kletskous is.
 - **"Zei het wéér!"**: is een quote al eerder ingestuurd, dan herkent het formulier dat (fuzzy match) en kun je de herhaling meetellen in plaats van een dubbele quote te maken. Ook op elke quote-kaart te klikken.
 - **Stats** (`/stats`): per persoon hoe vaak ze iets gezegd hebben (incl. herhalingen), aantal unieke quotes en upvotes, plus awards (Kletskous, Publiekslieveling, Quotemachine, Grammofoonplaat).
 
-## Supabase opzetten
+## Online zetten (eenmalig)
 
-1. Maak een (nieuw) Supabase-project.
-2. Voer `supabase/migrations/20261003000000_nuvo_quotes.sql` uit in de SQL editor
-   (of `supabase db push` met de Supabase CLI).
-3. Pak de **Project URL** en de **publishable/anon key** uit *Project Settings → API*.
+Je hoeft geen enkele key of wachtwoord te kopiëren. Koppel eerst alles, push daarna.
+
+1. **Supabase ↔ GitHub** — Supabase-project → *Project Settings → Integrations → GitHub*.
+   Kies deze repo, working directory `.`, de default branch als productiebranch, en
+   zet **Deploy to production** aan.
+2. **Vercel ↔ GitHub** — [vercel.com/new](https://vercel.com/new) → importeer deze
+   repo → *Deploy*. Niets invullen; Next.js wordt herkend. De site meldt nu nog
+   "Stekker zit er nog niet in", dat klopt.
+3. **Supabase ↔ Vercel** — Supabase-organisatie → *Integrations → Vercel* →
+   *Install*, dan **Add new project connection** en kies beide projecten. Laat de
+   prefix op `NEXT_PUBLIC_` staan. De variabelen verschijnen vanzelf in Vercel.
+4. **Push** naar de productiebranch. Supabase maakt de tabellen aan, Vercel bouwt de
+   site mét de variabelen. Klaar. 🎉
+
+Maak het Supabase-project niet aan via *Storage* of de Marketplace in Vercel: dan
+krijg je een tweede, leeg project in plaats van een koppeling met het bestaande.
+
+## Daarna
+
+| Wat | Hoe |
+| --- | --- |
+| App aanpassen | Push → Vercel zet het live. Andere branches krijgen een preview-URL. |
+| Database aanpassen | `npx supabase migration new <naam>`, SQL invullen, push → Supabase voert het uit. |
+
+- Wijzig tabellen niet in de SQL editor en pas een al gepushte migratie niet meer
+  aan; dan lopen de repo en de database uit elkaar.
+- Geeft de Vercel-koppeling ook variabelen aan *Preview*, dan gebruiken previews de
+  **echte** database, tenzij je Supabase Branching aanzet.
 
 Beveiliging: alle tabellen hebben RLS. Bezoekers kunnen alleen lezen; schrijven
 gaat uitsluitend via de RPC-functies (`submit_quote`, `toggle_vote`,
 `report_repeat`, `add_speaker_alias`), die de invoer valideren. Wie op wat
 gestemd heeft is niet uitleesbaar.
 
-### Beheer
+## Beheer
 
 Twee sprekers die toch dezelfde persoon blijken? In de SQL editor:
 
@@ -46,16 +70,13 @@ De oude naam wordt automatisch een bijnaam. Een quote weghalen:
 ## Lokaal draaien
 
 ```bash
-cp .env.example .env.local   # vul URL en key in
 npm install
+npx vercel link       # eenmalig: kies het Vercel-project
+npx vercel env pull   # haalt de variabelen op in .env.local
 npm run dev
 ```
 
-## Deployen op Vercel
-
-1. Importeer deze repo in Vercel (framework wordt automatisch herkend als Next.js).
-2. Zet de environment variables `NEXT_PUBLIC_SUPABASE_URL` en `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-3. Deploy. Klaar. 🎉
+Let op: je werkt dan op de echte database.
 
 ## Kanttekening
 

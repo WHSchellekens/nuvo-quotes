@@ -1,0 +1,11 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Alleen wat afwijkt van de standaard. Zonder "remotes"-blok laat Supabase de instellingen
+  // van productie met rust en voert het daar alleen nieuwe migraties uit.
+  "project_id": "nuvo-quotes",
+  "db": {
+    // Gelijk aan de Postgres-versie van het gehoste project.
+    "major_version": 17,
+    "seed": { "enabled": false }
+  }
+}

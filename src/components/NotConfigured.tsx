@@ -3,8 +3,8 @@ export function NotConfigured() {
     <div className="panel warn">
       <h2>🔌 Stekker zit er nog niet in!</h2>
       <p>
-        Zet <code>NEXT_PUBLIC_SUPABASE_URL</code> en <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> in je omgeving
-        (lokaal in <code>.env.local</code>, op Vercel bij Environment Variables) en herstart.
+        Op Vercel: koppel het Supabase-project (Supabase → Integrations → Vercel) en deploy daarna opnieuw. Lokaal:{" "}
+        <code>npx vercel link</code> en <code>npx vercel env pull</code>, en herstart.
       </p>
     </div>
   );
